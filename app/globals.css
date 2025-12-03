@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Tema Notion Dark Mode */
+:root {
+  /* Cores base do Notion Dark */
+  --background: #191919;
+  --foreground: #E3E3E3;
+  
+  /* Cards e Popovers - tom ligeiramente mais claro */
+  --card: #202020;
+  --card-foreground: #E3E3E3;
+  --popover: #252525;
+  --popover-foreground: #E3E3E3;
+  
+  /* Primary - azul suave do Notion */
+  --primary: #2383E2;
+  --primary-foreground: #FFFFFF;
+  
+  /* Secondary - cinza escuro */
+  --secondary: #373C3F;
+  --secondary-foreground: #E3E3E3;
+  
+  /* Muted - texto e elementos secundários */
+  --muted: #2F3437;
+  --muted-foreground: #9B9B9B;
+  
+  /* Accent - hover state do Notion */
+  --accent: #3F4448;
+  --accent-foreground: #FFFFFF;
+  
+  /* Destructive - vermelho do Notion */
+  --destructive: #EB5757;
+  --destructive-foreground: #FFFFFF;
+  
+  /* Bordas e inputs */
+  --border: #373737;
+  --input: #373737;
+  --ring: #2383E2;
+  
+  /* Cores para gráficos - paleta Notion */
+  --chart-1: #2383E2;
+  --chart-2: #6940A5;
+  --chart-3: #CB912F;
+  --chart-4: #448361;
+  --chart-5: #D44C47;
+  
+  --radius: 0.5rem;
+  
+  /* Sidebar - barra lateral do Notion */
+  --sidebar: #202020;
+  --sidebar-foreground: #E3E3E3;
+  --sidebar-primary: #2383E2;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #37352F14;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #373737;
+  --sidebar-ring: #2383E2;
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Custom scrollbar */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted-foreground);
+  }
+}
+
+/* Smooth animations */
+@layer utilities {
+  .animate-in {
+    animation-duration: 300ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-fill-mode: forwards;
+  }
+
+  .slide-in-from-left-4 {
+    --tw-enter-translate-x: -1rem;
+  }
+
+  .fade-in {
+    --tw-enter-opacity: 0;
+  }
+}
+
+/* Estilos para drag-and-drop fluido */
+@layer base {
+  /* Previne seleção de texto durante drag */
+  [data-dnd-kit-disabled-context-id] {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  
+  /* Remove highlight de toque em dispositivos móveis */
+  .touch-none {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Cursor de grab para elementos arrastáveis */
+  [data-draggable="true"] {
+    cursor: grab;
+  }
+  
+  [data-draggable="true"]:active {
+    cursor: grabbing;
+  }
+}
